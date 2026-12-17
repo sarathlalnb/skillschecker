@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="shortcut icon" href="https://png.pngtree.com/png-vector/20191001/ourmid/pngtree-exam-icon-isolated-on-abstract-background-png-image_1776835.jpg" type="image/x-icon">
+  <title>Tech Skills Check</title>
+  <style>
+    :root {
+      --accent: #16a34a;
+      --accent-tint: rgba(22, 163, 74, .10);
+      --accent-ring: rgba(22, 163, 74, .24);
+      --bg: #0f172a;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      position: relative;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border-radius: 16px;
+      padding: clamp(20px, 5vw, 28px);
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, .45);
+      border-top: 4px solid var(--accent);
+      transition: border-color .45s ease;
+    }
+
+    .step {
+      animation: stepIn .26s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 4.2vw, 1.6rem);
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 8px 0 6px;
+      font-size: clamp(1.05rem, 3.4vw, 1.18rem);
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 8px 0 10px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-size: clamp(.94rem, 2.5vw, 1rem);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: .86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .q-meta span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: color .35s ease;
+    }
+
+    .bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 8px;
+      transition: width .42s cubic-bezier(.22, 1, .36, 1), background-color .45s ease;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      min-height: 48px;
+      touch-action: manipulation;
+    }
+
+    input,
+    select {
+      font-size: 16px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    input.invalid {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, .14);
+      animation: shake .32s ease;
+    }
+
+    button {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color .18s ease, background-color .18s ease, transform .14s ease, color .18s ease;
+    }
+
+    button.opt {
+      animation: optIn .24s cubic-bezier(.22, 1, .36, 1) both;
+      animation-delay: calc(var(--i, 0) * 28ms);
+    }
+
+    .opt-tag {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color .18s ease, color .18s ease;
+    }
+
+    .opt-label {
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        border-color: var(--accent);
+        background: var(--accent-tint);
+      }
+
+      button.opt:hover .opt-tag {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      button.primary:hover {
+        filter: brightness(1.06);
+      }
+    }
+
+    button:active {
+      transform: scale(.988);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button.opt.picked {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    button.opt.picked .opt-tag {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      text-align: center;
+      justify-content: center;
+      font-weight: 600;
+      transition: background-color .3s ease, border-color .3s ease, opacity .2s ease, transform .14s ease, filter .18s ease;
+    }
+
+    button.primary.muted {
+      opacity: .82;
+    }
+
+    .err {
+      color: #b91c1c;
+      font-size: .9rem;
+      min-height: 1.25em;
+      margin: 8px 0 0;
+    }
+
+    .done-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .done-mark svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--accent);
+      stroke-width: 2.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .done-mark path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawCheck .45s .1s ease forwards;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes optIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      25% {
+        transform: translateX(-5px)
+      }
+
+      50% {
+        transform: translateX(5px)
+      }
+
+      75% {
+        transform: translateX(-3px)
+      }
+    }
+
+    @keyframes drawCheck {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      button,
+      input,
+      select {
+        padding: 11px 12px
+      }
+
+      .opt-tag {
+        width: 24px;
+        height: 24px;
+        font-size: .75rem
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <main id="app"></main>
+  <script>
+    // Paste your Google Apps Script web app link between the quotes to save leads
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzPA6BbucXJ0zYNTAr6rTe1RKFJU3_FglS-ki1mWP6DCE3CLWAO6WgfuBVBTpKcv7L4/exec"
+      ;
+
+    // Stage-based accent colors that evolve smoothly as the user moves through the check
+    const PALETTE = [
+      { hex: "#16a34a", rgb: [22, 163, 74] },   // Start / early
+      { hex: "#0d9488", rgb: [13, 148, 136] },  // Teal
+      { hex: "#0284c7", rgb: [2, 132, 199] },   // Sky blue
+      { hex: "#2563eb", rgb: [37, 99, 235] },   // Royal blue
+      { hex: "#4f46e5", rgb: [79, 70, 229] },   // Indigo
+      { hex: "#16a34a", rgb: [22, 163, 74] }    // Completion emerald
+    ];
+    let activeRgb = [...PALETTE[0].rgb];
+    let targetRgb = [...PALETTE[0].rgb];
+
+    function setStageColor(idx) {
+      const c = PALETTE[Math.min(idx, PALETTE.length - 1)];
+      targetRgb = [...c.rgb];
+      const root = document.documentElement.style;
+      root.setProperty("--accent", c.hex);
+      root.setProperty("--accent-tint", `rgba(${c.rgb[0]},${c.rgb[1]},${c.rgb[2]},.10)`);
+      root.setProperty("--accent-ring", `rgba(${c.rgb[0]},${c.rgb[1]},${c.rgb[2]},.24)`);
+    }
+
+    // Interactive background dot field that responds to pointer movement & clicks
+    (function initInteractiveBg() {
+      const canvas = document.getElementById("bg");
+      const ctx = canvas.getContext("2d");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let w = 0, h = 0, dpr = 1;
+      const pointer = { x: -9999, y: -9999, active: false };
+      const ripples = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      window.addEventListener("pointermove", e => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => { pointer.active = false; });
+
+      window.addEventListener("pointerdown", e => {
+        if (reduced.matches) return;
+        ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.9 });
+        if (ripples.length > 5) ripples.shift();
+      }, { passive: true });
+
+      window.pulseBg = () => {
+        if (reduced.matches) return;
+        ripples.push({ x: w * 0.5, y: h * 0.5, r: 40, alpha: 0.85 });
+      };
+
+      function draw() {
+        // Smoothly interpolate background accent RGB
+        for (let i = 0; i < 3; i++) {
+          activeRgb[i] += (targetRgb[i] - activeRgb[i]) * 0.08;
+        }
+        const r = Math.round(activeRgb[0]);
+        const g = Math.round(activeRgb[1]);
+        const b = Math.round(activeRgb[2]);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft ambient radial tint centered behind pointer (or center on touch/idle)
+        const gx = pointer.active ? pointer.x : w * 0.5;
+        const gy = pointer.active ? pointer.y : h * 0.42;
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.55);
+        grad.addColorStop(0, `rgba(${r},${g},${b},0.16)`);
+        grad.addColorStop(1, "rgba(15,23,42,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Update ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 9;
+          rp.alpha *= 0.955;
+          if (rp.alpha < 0.03 || rp.r > Math.max(w, h)) ripples.splice(i, 1);
+        }
+
+        // Crisp dot grid that illuminates around cursor and click ripples
+        const gap = w < 500 ? 28 : 34;
+        const cols = Math.ceil(w / gap) + 1;
+        const rows = Math.ceil(h / gap) + 1;
+        const ox = (w - (cols - 1) * gap) * 0.5;
+        const oy = (h - (rows - 1) * gap) * 0.5;
+
+        for (let row = 0; row < rows; row++) {
+          const y = oy + row * gap;
+          for (let col = 0; col < cols; col++) {
+            const x = ox + col * gap;
+            let boost = 0;
+            if (pointer.active) {
+              const dx = x - pointer.x;
+              const dy = y - pointer.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 170) boost = Math.max(boost, (1 - dist / 170) * 0.85);
+            }
+            for (const rp of ripples) {
+              const dist = Math.hypot(x - rp.x, y - rp.y);
+              const ring = Math.abs(dist - rp.r);
+              if (ring < 55) boost = Math.max(boost, (1 - ring / 55) * rp.alpha);
+            }
+
+            if (boost > 0.02) {
+              ctx.fillStyle = `rgba(${r},${g},${b},${(0.18 + boost * 0.65).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, 1.3 + boost * 1.6, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = "rgba(148,163,184,0.13)";
+              ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
+            }
+          }
+        }
+
+        if (!reduced.matches) requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+
+    // topic: [question, correct answer, wrong, wrong, wrong]
+    const BANK = {
+      "Core": [
+        ["What does HTML help you create?", "Web pages", "Databases", "Operating systems", "Antivirus software"],
+        ["What is CSS mainly used for?", "Styling web pages", "Storing data", "Sending emails", "Running servers"],
+        ["Which language makes a web page interactive?", "JavaScript", "HTML", "CSS", "SQL"],
+        ["Which of these is a web browser?", "Google Chrome", "Windows", "MS Word", "WhatsApp"],
+        ["Which tag is used to show an image?", "<img>", "<pic>", "<photo>", "<src>"],
+        ["Which is the largest heading tag in HTML?", "<h1>", "<h6>", "<head>", "<heading>"],
+        ["Which CSS property changes the text colour?", "color", "font-size", "margin", "border"],
+        ["Which CSS property changes the background colour?", "background-color", "text-color", "font-style", "width"],
+        ["How do you write a single-line comment in JavaScript?", "// comment", "<!-- comment -->", "# comment", "** comment"],
+        ["Which keyword can declare a variable in JavaScript?", "let", "int", "define", "dim"],
+        ["Which of these shows a popup message in a browser?", "alert()", "print.box()", "popup.say()", "echo()"],
+        ["Which of these is a text value (string)?", "\"Hello\"", "25", "true", "null"],
+        ["React is used to build:", "User interfaces", "Computer hardware", "Antivirus software", "Operating systems"],
+        ["Reusable parts of a React page are called:", "Components", "Tables", "Servers", "Drivers"],
+        ["React is a library of which language?", "JavaScript", "Java", "C++", "PHP"],
+        ["Node.js lets you run JavaScript:", "On a server", "Only in MS Word", "Only on paper", "Only in a calculator"],
+        ["Which tool installs packages for Node.js?", "npm", "Paint", "FTP", "BIOS"],
+        ["Express is used with Node.js to build:", "Web servers and APIs", "Logos", "Videos", "Spreadsheets"],
+        ["What is MongoDB?", "A database", "A web browser", "A design tool", "A programming language"],
+        ["MongoDB stores data in the form of:", "Documents", "Printed pages", "Images only", "Audio files"],
+        ["A group of documents in MongoDB is called a:", "Collection", "Folder", "Sheet", "Playlist"],
+        ["Which of these is a database?", "MongoDB", "Chrome", "Photoshop", "Linux"],
+        ["The part of a website that users see is called the:", "Frontend", "Backend", "Database", "Server room"],
+        ["Which is commonly used to save and track versions of code?", "Git", "Excel", "Paint", "Zoom"],
+        ["What does API help two programs do?", "Communicate", "Charge batteries", "Print pages", "Change screen size"],
+        ["Which of these is a website address?", "www.example.com", "name@example.com", "C:\\Documents", "9876543210"],
+        ["What does HTML stand for?", "HyperText Markup Language", "High Tech Modern Language", "Home Tool Management Language", "Hyper Transfer Mail Link"],
+        ["Which HTML tag is used to show an image?", "<img>", "<p>", "<br>", "<title>"],
+        ["What does a web server do?", "Sends web pages to users", "Prints documents", "Charges the computer", "Cleans viruses only"],
+        ["A website that fits mobile screens is called:", "Responsive", "Offline", "Encrypted", "Static"],
+        ["Which of these is a search engine?", "Google", "Excel", "Photoshop", "Windows"]
+      ],
+      "Software Testing": [
+        ["What is the main purpose of software testing?", "To find bugs", "To design logos", "To sell software", "To repair hardware"],
+        ["A 'bug' in software means:", "An error", "A new feature", "A password", "A computer brand"],
+        ["Testing done by a person without automation tools is called:", "Manual testing", "Auto testing", "Power testing", "Design testing"],
+        ["Which tool is popular for automating web testing?", "Selenium", "Paint", "PowerPoint", "VLC"],
+        ["A test case is:", "Steps to check if a feature works", "A laptop bag", "A type of virus", "A programming language"],
+        ["What does a tester compare?", "Expected and actual results", "Two keyboards", "Screen sizes only", "Salaries"],
+        ["Checking a login page with a wrong password is:", "Negative testing", "Painting", "Coding", "Installing"],
+        ["QA stands for:", "Quality Assurance", "Quick Answer", "Query Application", "Queue Access"],
+        ["After a bug is fixed, the tester should:", "Test it again", "Delete the software", "Ignore it", "Restart the project"],
+        ["Testing how fast an application responds is:", "Performance testing", "Spelling testing", "Logo testing", "Cable testing"]
+      ],
+      "Data Science": [
+        ["Data science is mainly about:", "Getting insights from data", "Repairing computers", "Drawing posters", "Typing documents"],
+        ["Which language is widely used in data science?", "Python", "HTML", "CSS", "XML"],
+        ["Teaching computers to learn from data is called:", "Machine learning", "Web hosting", "Typing", "Formatting"],
+        ["AI stands for:", "Artificial Intelligence", "Automatic Internet", "Applied Image", "Active Input"],
+        ["Which of these is an example of data?", "Student marks", "An empty box", "A power cable", "A chair leg"],
+        ["A recommendation of videos you may like uses:", "Data about your activity", "The screen colour", "The battery size", "The mouse shape"],
+        ["Which Python library is used for working with tables of data?", "Pandas", "Django", "Flask", "Pygame"],
+        ["Removing errors and duplicates from data is called:", "Data cleaning", "Data painting", "Data printing", "Data hiding"],
+        ["Predicting tomorrow's weather from past records is an example of:", "Prediction using data", "Web design", "Manual testing", "Video editing"],
+        ["The average of 2, 4 and 6 is:", "4", "2", "6", "12"]
+      ],
+      "Data Analytics": [
+        ["Which chart is commonly used to compare sales of different products?", "Bar chart", "Flowchart", "Organisation chart", "Seating chart"],
+        ["Which of these tools is commonly used to analyse data?", "Excel", "Paint", "Notepad", "Calculator"],
+        ["Power BI is used to:", "Create reports and dashboards", "Edit videos", "Write letters", "Scan viruses"],
+        ["SQL is mainly used to:", "Work with data in databases", "Style web pages", "Edit photos", "Charge devices"],
+        ["A pie chart is best for showing:", "Parts of a whole", "A login form", "Computer speed", "A file name"],
+        ["In Excel, which function adds numbers?", "SUM", "ADDUP", "PLUSALL", "TOTALNOW"],
+        ["A dashboard is:", "A screen showing key information", "A keyboard key", "A type of cable", "A password"],
+        ["Which of these is a data visualisation tool?", "Tableau", "WinRAR", "Chrome", "Notepad"],
+        ["Sorting marks from highest to lowest is called:", "Descending order", "Ascending order", "Random order", "No order"],
+        ["The first step in analysing data is usually to:", "Collect the data", "Delete the data", "Print the report", "Close the computer"]
+      ],
+      "Python Django": [
+        ["Which of these is a programming language?", "Python", "Google", "Windows", "Chrome"],
+        ["Django is used to build:", "Web applications", "Computer hardware", "Printed books", "Mobile batteries"],
+        ["Django is written in which language?", "Python", "Java", "C#", "PHP"],
+        ["Which function shows output in Python?", "print()", "show()", "echo()", "display_text()"],
+        ["The file extension for Python is:", ".py", ".pt", ".html", ".exe"],
+        ["Which symbol starts a comment in Python?", "#", "//", "**", "&&"],
+        ["Django is a:", "Web framework", "Database", "Browser", "Operating system"],
+        ["In Python, which of these is a list?", "[1, 2, 3]", "{1: 2}", "\"123\"", "123"],
+        ["What is 2 + 3 * 2 in Python?", "8", "10", "7", "12"],
+        ["Django includes a ready-made:", "Admin panel", "Video editor", "Antivirus", "Printer"]
+      ],
+      "ASP.NET": [
+        ["ASP.NET was developed by:", "Microsoft", "Apple", "Amazon", "Samsung"],
+        ["ASP.NET is used to build:", "Web applications", "Car engines", "Printed posters", "Keyboards"],
+        ["Which language is commonly used with ASP.NET?", "C#", "Python", "Swift", "PHP"],
+        ["C# is pronounced:", "C sharp", "C hash", "C plus", "C star"],
+        ["Which tool is commonly used to write ASP.NET code?", "Visual Studio", "MS Paint", "VLC Player", "PowerPoint"],
+        ["ASP.NET is part of which platform?", ".NET", "Android", "iOS", "Linux kernel"],
+        ["Which database is often used with ASP.NET?", "SQL Server", "PowerPoint", "Photoshop", "Chrome"],
+        ["In MVC, the letter V stands for:", "View", "Value", "Virtual", "Version"],
+        ["In C#, which statement prints text on the console?", "Console.WriteLine()", "print.text()", "echo()", "System.show()"],
+        ["Which of these is a .NET programming language?", "C#", "HTML", "CSS", "JSON"]
+      ]
+    };
+
+    // 10 random questions per student: 6 core, plus 1 each from 4 other topics
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const { Core, ...others } = BANK;
+    const Q = shuffle([...shuffle([...Core]).slice(0, 6),
+    ...shuffle(Object.values(others)).slice(0, 4).map(v => shuffle([...v])[0])]);
+
+    const lead = { id: "", name: "", phone: "", qualification: "", goal: "", score: 0, level: "", consent: "" };
+    const answers = [];
+    let n = 0;
+    let lastPct = 0;
+    let locked = false;
+    const app = document.getElementById("app");
+    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const genId = () => (window.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10));
+
+    function show(html) {
+      locked = false;
+      app.innerHTML = `<div class="step">${html}</div>`;
+    }
+
+    function save() {
+      if (!SHEET_URL) return console.warn("SHEET_URL is empty, so this lead was not saved");
+      fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(lead) }).catch(() => { });
+    }
+
+    function flagError(inputEl, errEl, msg) {
+      errEl.textContent = msg;
+      inputEl.classList.remove("invalid");
+      void inputEl.offsetWidth;
+      inputEl.classList.add("invalid");
+      inputEl.focus();
+    }
+
+    function start() {
+      lead.id = genId();
+      setStageColor(0);
+      show(`<h1>Tech Skills Check</h1>
+  <p>10 questions, 2 minutes.</p>
+  <input id="name" placeholder="Your name" autocomplete="name" maxlength="50" aria-label="Your name">
+  <p class="err" id="err" role="alert"></p>
+  <button class="primary muted" id="go">Start test</button>`);
+      const nameEl = document.getElementById("name");
+      const errEl = document.getElementById("err");
+      const goBtn = document.getElementById("go");
+      const submit = () => {
+        lead.name = nameEl.value.trim();
+        if (lead.name.length < 2) return flagError(nameEl, errEl, "Please enter your name.");
+        window.pulseBg?.();
+        question();
+      };
+      goBtn.onclick = submit;
+      nameEl.addEventListener("input", () => {
+        nameEl.classList.remove("invalid");
+        errEl.textContent = "";
+        goBtn.classList.toggle("muted", nameEl.value.trim().length < 2);
+      });
+      nameEl.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+    }
+
+    function question() {
+      setStageColor(Math.floor(n / 2));
+      const [text, right, ...wrong] = Q[n];
+      const options = shuffle([right, ...wrong]);
+      const pct = n * 10;
+      const tags = ["A", "B", "C", "D"];
+      show(`<div class="bar"><i id="pbar" style="width:${lastPct}%"></i></div>
+  <div class="q-meta"><span>Question ${n + 1} of ${Q.length}</span><span>${pct}%</span></div>
+  <h2>${esc(text)}</h2>
+  ${options.map((o, i) => `<button class="opt" style="--i:${i}" data-a="${esc(o)}"><span class="opt-tag">${tags[i]}</span><span class="opt-label">${esc(o)}</span></button>`).join("")}`);
+      requestAnimationFrame(() => {
+        const pbar = document.getElementById("pbar");
+        if (pbar) pbar.style.width = pct + "%";
+      });
+      lastPct = pct;
+
+      app.querySelectorAll("button.opt").forEach(b => b.onclick = () => {
+        if (locked) return;
+        locked = true;
+        b.classList.add("picked");
+        answers[n] = b.dataset.a === right;
+        n++;
+        setTimeout(() => {
+          if (n === 3) qualification();
+          else if (n === 6) phone();
+          else if (n === Q.length) goal();
+          else question();
+        }, 180);
+      });
+    }
+
+    function pick(title, options, done) {
+      show(`${title}${options.map((o, i) => `<button class="opt" style="--i:${i}"><span class="opt-tag">${i + 1}</span><span class="opt-label">${esc(o)}</span></button>`).join("")}`);
+      app.querySelectorAll("button.opt").forEach(b => b.onclick = () => {
+        if (locked) return;
+        locked = true;
+        b.classList.add("picked");
+        const val = b.querySelector(".opt-label").textContent;
+        setTimeout(() => done(val), 180);
+      });
+    }
+
+    function qualification() {
+      setStageColor(2);
+      window.pulseBg?.();
+      pick(`<h1>Wow, great going, ${esc(lead.name)}! 🎉</h1><p>What's your highest qualification?</p>`,
+        ["Plus Two", "Diploma", "Degree (BCA, BSc, BTech etc.)", "Postgraduate", "Other"],
+        v => { lead.qualification = v; question(); });
+    }
+
+    function phone() {
+      setStageColor(3);
+      window.pulseBg?.();
+      show(`<h1>You're on fire! 🔥</h1><p>Where should we send your results?</p>
+  <input id="ph" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel" aria-label="10-digit mobile number">
+  <p class="err" id="err" role="alert"></p>
+  <button class="primary muted" id="go">Continue</button>`);
+      const phEl = document.getElementById("ph");
+      const errEl = document.getElementById("err");
+      const goBtn = document.getElementById("go");
+      const checkDigits = () => phEl.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+      const submit = () => {
+        const digits = checkDigits();
+        if (!/^[6-9]\d{9}$/.test(digits)) return flagError(phEl, errEl, "Enter a valid 10-digit mobile number.");
+        lead.phone = digits; lead.consent = "Yes";
+        save(); // saved early, so you keep the lead even if they quit now
+        question();
+      };
+      goBtn.onclick = submit;
+      phEl.addEventListener("input", () => {
+        phEl.classList.remove("invalid");
+        errEl.textContent = "";
+        goBtn.classList.toggle("muted", !/^[6-9]\d{9}$/.test(checkDigits()));
+      });
+      phEl.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+    }
+
+    function goal() {
+      setStageColor(4);
+      window.pulseBg?.();
+      pick(`<h1>🎯</h1><p>What do you want to become?</p>`,
+        ["Get a job in IT", "Freelancer", "Build my own product", "Already Working", "Visited Just For Fun", "Others"],
+        v => { lead.goal = v; result(); });
+    }
+
+    function result() {
+      setStageColor(5);
+      window.pulseBg?.();
+      lead.score = answers.filter(Boolean).length;
+      const level = lead.score <= 3 ? "Beginner" : lead.score <= 7 ? "Intermediate" : "Advanced";
+      lead.level = level;
+      save();
+      show(`<div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+  <h1>Thank you, ${esc(lead.name)}! 🎉</h1>
+  <p>Your answers have been submitted. Our dedicated team will send you your results, suggestions and next steps soon.</p>`);
+    }
+
+    start();
+  </script>
+</body>
+
+</html>
