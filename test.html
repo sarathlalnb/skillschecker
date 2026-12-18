@@ -924,9 +924,18 @@
 
     // 10 random questions per student: 6 core, plus 1 each from 4 other topics
     const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function inferWebTopic(qText) {
+      const t = qText.toLowerCase();
+      if (/\b(css|html|image|responsive|grid|box-sizing|selector)\b/.test(t)) return "HTML & CSS";
+      if (/\b(react|usestate|useeffect|jsx|controlled|lists in react)\b/.test(t)) return "Frontend UI";
+      if (/\b(http|express|middleware|frontend and backend|crud)\b/.test(t)) return "Backend & APIs";
+      if (/\b(mongodb|objectid)\b/.test(t)) return "Databases";
+      if (/\b(git)\b/.test(t)) return "Version Control";
+      return "JavaScript";
+    }
     function buildQuestionSet() {
       const { Core, ...others } = BANK;
-      const corePicked = shuffle([...Core]).slice(0, 6).map(item => Object.assign([...item], { topic: "Core Web" }));
+      const corePicked = shuffle([...Core]).slice(0, 6).map(item => Object.assign([...item], { topic: inferWebTopic(item[0]) }));
       const otherPicked = shuffle(Object.entries(others)).slice(0, 4).map(([topic, items]) => {
         const chosen = shuffle([...items])[0];
         return Object.assign([...chosen], { topic });
@@ -1048,7 +1057,7 @@
       const pct = Math.round(((n + 1) / Q.length) * 100);
       const tags = ["A", "B", "C", "D"];
       show(`<div class="badge-row">
-    <span class="pill">${esc(item.topic || "Core Web")}</span>
+    <span class="pill">${esc(item.topic || "Skills Check")}</span>
     <span class="timer-pill" aria-label="Elapsed time">⏱ <span id="elapsed">${fmtTime(elapsedSecs)}</span></span>
   </div>
   <div class="bar"><i id="pbar" style="width:${lastPct}%"></i></div>

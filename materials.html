@@ -744,33 +744,33 @@
       </div>
     </section>
 
-    <section class="controls" aria-label="Search and filter study materials">
+    <!-- <section class="controls" aria-label="Search and filter study materials">
       
 
       <div class="filters" role="tablist" aria-label="Filter study topics">
         <button class="chip active" data-topic="all">All Tracks (6)</button>
-        <button class="chip" data-topic="core">Core Web &amp; MERN</button>
+        <button class="chip" data-topic="core">Web Development</button>
         <button class="chip" data-topic="testing">Software Testing</button>
         <button class="chip" data-topic="ds">Data Science</button>
         <button class="chip" data-topic="da">Data Analytics</button>
         <button class="chip" data-topic="django">Python &amp; Django</button>
         <button class="chip" data-topic="dotnet">ASP.NET Core</button>
       </div>
-    </section>
+    </section> -->
 
     <main class="modules" id="modules">
       <!-- ============================================================
-           TRACK 1: CORE WEB, JS, REACT, EXPRESS, MONGODB, GIT
+           TRACK 1: WEB DEVELOPMENT, JS, REACT, BACKEND & DATABASES
            ============================================================ -->
       <article class="module" data-cat="core">
         <div class="module-header">
           <div class="module-title-wrap">
             <div class="module-tag-row">
-              <span class="track-badge">Track 01 · Core</span>
-              <span class="weight-badge">60% of Assessment (6 Questions)</span>
+              <span class="track-badge">Track 01 · Web</span>
+              <span class="weight-badge">Tech Track</span>
             </div>
-            <h2>Core Web, JavaScript, React &amp; MERN Stack</h2>
-            <p class="module-desc">Core web fundamentals account for 6 out of the 10 questions in the assessment. Master HTML/CSS layout behavior, JavaScript quirks, React hooks, REST APIs, Express middleware, and MongoDB basics.</p>
+            <h2>Web Development, JavaScript &amp; MEARN Full-Stack</h2>
+            <p class="module-desc">Master HTML/CSS layout behavior, JavaScript fundamentals, React components, REST APIs, Express middleware, and database basics.</p>
           </div>
           <button class="mark-btn" type="button" data-review="core">✓ Mark Reviewed</button>
         </div>
@@ -1260,8 +1260,8 @@
     let activeTopic = "all";
 
     function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      searchClear.classList.toggle("show", q.length > 0);
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      if (searchClear) searchClear.classList.toggle("show", q.length > 0);
       let visibleCount = 0;
 
       modules.forEach(mod => {
@@ -1284,12 +1284,14 @@
       });
     });
 
-    searchInput.addEventListener("input", applyFilters);
-    searchClear.addEventListener("click", () => {
-      searchInput.value = "";
-      applyFilters();
-      searchInput.focus();
-    });
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        applyFilters();
+        searchInput?.focus();
+      });
+    }
 
     // Persistent track review progress
     const STORAGE_KEY = "tsc_reviewed_tracks_v1";

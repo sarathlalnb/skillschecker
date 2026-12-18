@@ -10,7 +10,9 @@
   <title>Tech Skills Check — Check Your Questions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg: #070b14;
@@ -52,10 +54,7 @@
       align-items: center;
       justify-content: center;
       padding:
-        max(12px, env(safe-area-inset-top))
-        max(14px, env(safe-area-inset-right))
-        max(12px, env(safe-area-inset-bottom))
-        max(14px, env(safe-area-inset-left));
+        max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
     }
 
     /* Interactive dot-matrix background canvas */
@@ -181,9 +180,9 @@
       border-radius: clamp(20px, 3vw, 28px);
       padding: 1.5px;
       background: linear-gradient(135deg,
-        rgba(56, 189, 248, .42) 0%,
-        rgba(148, 163, 184, .18) 50%,
-        rgba(34, 197, 94, .48) 100%);
+          rgba(56, 189, 248, .42) 0%,
+          rgba(148, 163, 184, .18) 50%,
+          rgba(34, 197, 94, .48) 100%);
       box-shadow:
         0 28px 70px rgba(2, 6, 23, .72),
         0 0 0 1px rgba(255, 255, 255, .04) inset;
@@ -213,11 +212,11 @@
       width: 2px;
       transform: translateX(-50%);
       background: linear-gradient(180deg,
-        transparent 0%,
-        rgba(148, 163, 184, .35) 20%,
-        rgba(255, 255, 255, .45) 50%,
-        rgba(148, 163, 184, .35) 80%,
-        transparent 100%);
+          transparent 0%,
+          rgba(148, 163, 184, .35) 20%,
+          rgba(255, 255, 255, .45) 50%,
+          rgba(148, 163, 184, .35) 80%,
+          transparent 100%);
       pointer-events: none;
       z-index: 3;
       transition: background .35s ease, box-shadow .35s ease;
@@ -530,11 +529,11 @@
         height: 2px;
         transform: translateY(-50%);
         background: linear-gradient(90deg,
-          transparent 0%,
-          rgba(148, 163, 184, .35) 18%,
-          rgba(255, 255, 255, .45) 50%,
-          rgba(148, 163, 184, .35) 82%,
-          transparent 100%);
+            transparent 0%,
+            rgba(148, 163, 184, .35) 18%,
+            rgba(255, 255, 255, .45) 50%,
+            rgba(148, 163, 184, .35) 82%,
+            transparent 100%);
       }
 
       .cut-badge {
@@ -584,6 +583,7 @@
     }
 
     @media (max-height: 620px) {
+
       .chips,
       .piece-note {
         display: none;
@@ -652,28 +652,60 @@
 
     /* Animations */
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes scaleIn {
-      from { opacity: 0; transform: scale(.975) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(.975) translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .65); }
-      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .65);
+      }
+
+      70% {
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
@@ -691,7 +723,8 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 11l3 3L22 4" />
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
@@ -722,7 +755,8 @@
         <a class="piece piece-study" href="materials.html">
           <div class="piece-top">
             <div class="icon-box" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
@@ -734,7 +768,7 @@
             <h2>Study Materials</h2>
             <p>Read concepts, syntax, and key definitions before you take the assessment.</p>
             <div class="chips" aria-hidden="true">
-              <span class="chip">Core Web</span>
+              <span class="chip">Web Dev</span>
               <span class="chip">MEARN STACK</span>
               <span class="chip">QA Testing</span>
               <span class="chip">Data &amp; SQL</span>
@@ -746,7 +780,8 @@
           <div class="piece-foot">
             <span class="cta">
               <span>Browse Materials</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </span>
@@ -758,7 +793,8 @@
         <a class="piece piece-test" href="test.html">
           <div class="piece-top">
             <div class="icon-box" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
               </svg>
             </div>
@@ -778,7 +814,8 @@
           <div class="piece-foot">
             <span class="cta">
               <span>Start the Test</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </span>
@@ -791,11 +828,17 @@
     <!-- Bottom reassurance comments -->
     <footer class="comments-bar" aria-label="Assessment highlights">
       <span class="comment-item">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
         <span>Fresh randomized questions every attempt</span>
       </span>
       <span class="comment-item hide-xs">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
         <span>Built for students, freshers &amp; career switchers</span>
       </span>
     </footer>
