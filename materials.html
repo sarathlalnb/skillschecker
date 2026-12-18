@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="shortcut icon"
+    href="https://png.pngtree.com/png-vector/20191001/ourmid/pngtree-exam-icon-isolated-on-abstract-background-png-image_1776835.jpg"
+    type="image/x-icon">
+  <title>Study Materials — Tech Skills Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-slate: #0f172a;
+      --surface: rgba(15, 23, 42, .80);
+      --surface-2: rgba(20, 30, 52, .72);
+      --ink: #f8fafc;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, .18);
+      --sky: #38bdf8;
+      --emerald: #22c55e;
+      --indigo: #818cf8;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(60% 35% at 15% 5%, rgba(56, 189, 248, .09) 0%, transparent 70%),
+        radial-gradient(50% 35% at 85% 25%, rgba(16, 185, 129, .08) 0%, transparent 70%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-slate) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: clamp(22px, 3.5vw, 34px);
+      border-radius: 999px;
+      background: rgba(7, 11, 20, .78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(2, 6, 23, .55);
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .10);
+      border: 1px solid rgba(56, 189, 248, .25);
+      font-size: .8rem;
+      font-weight: 600;
+      color: #bae6fd;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: .86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .15s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .btn-ghost {
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, .72);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    .btn-cta {
+      color: #052e16;
+      background: linear-gradient(135deg, #4ade80, #10b981);
+      border: 1px solid rgba(255, 255, 255, .22);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, .28);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, .4);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .28);
+      color: var(--sky);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      margin: 12px 0 8px;
+      font-size: clamp(1.85rem, 4.4vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+      line-height: 1.6;
+      font-size: clamp(.94rem, 2vw, 1.04rem);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .stat-box span {
+      font-size: .74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    /* Search & Filter Toolbar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 460px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 40px 12px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, .82);
+      color: #fff;
+      font: inherit;
+      font-size: .94rem;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, .18);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(148, 163, 184, .16);
+      border: 0;
+      color: var(--soft);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+    }
+
+    .search-clear.show {
+      display: inline-flex;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, .7);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .chip:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, .45);
+    }
+
+    .chip.active {
+      background: rgba(56, 189, 248, .16);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    /* Modules */
+    .modules {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .module {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: 0 20px 46px rgba(2, 6, 23, .42);
+      transition: border-color .25s ease;
+    }
+
+    .module.reviewed {
+      border-color: rgba(34, 197, 94, .42);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .module-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .module-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .track-badge {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .14);
+      border: 1px solid rgba(56, 189, 248, .28);
+      color: #bae6fd;
+    }
+
+    .weight-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, .12);
+      color: #c7d2fe;
+    }
+
+    .module-header h2 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      letter-spacing: -.02em;
+    }
+
+    .module-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .mark-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, .85);
+      color: var(--soft);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .mark-btn:hover {
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .module.reviewed .mark-btn {
+      background: rgba(34, 197, 94, .16);
+      border-color: var(--emerald);
+      color: #86efac;
+    }
+
+    /* Sub-grid inside each module */
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+      gap: 14px;
+    }
+
+    .topic-box {
+      background: rgba(7, 11, 20, .62);
+      border: 1px solid rgba(148, 163, 184, .14);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-box h3 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 1.02rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-box h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--sky);
+      flex-shrink: 0;
+    }
+
+    .topic-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--soft);
+      display: grid;
+      gap: 7px;
+      font-size: .89rem;
+      line-height: 1.52;
+    }
+
+    .topic-box li strong {
+      color: #fff;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .84em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, .12);
+      color: #bae6fd;
+    }
+
+    pre {
+      margin: 4px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #050811;
+      border: 1px solid rgba(148, 163, 184, .16);
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    pre .cm { color: #64748b; }
+    pre .kw { color: #38bdf8; }
+    pre .fn { color: #86efac; }
+    pre .str { color: #fde68a; }
+
+    /* Callouts & Tables */
+    .callout {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, .08);
+      font-size: .88rem;
+      line-height: 1.5;
+      color: #fde68a;
+    }
+
+    .callout strong {
+      color: #fff;
+    }
+
+    .table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, .16);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      text-align: left;
+      background: rgba(7, 11, 20, .66);
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, .12);
+    }
+
+    th {
+      color: #bae6fd;
+      font-weight: 600;
+      background: rgba(56, 189, 248, .08);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td {
+      color: var(--soft);
+    }
+
+    /* Interactive Flashcards */
+    .flash-section {
+      margin-top: 34px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 28px);
+    }
+
+    .flash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .flash-head h2 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    }
+
+    .flash-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 12px;
+    }
+
+    .flash-card {
+      text-align: left;
+      appearance: none;
+      font: inherit;
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, .18);
+      background: rgba(7, 11, 20, .72);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .2s ease, transform .15s ease, background-color .2s ease;
+    }
+
+    .flash-card:hover {
+      border-color: rgba(56, 189, 248, .5);
+      transform: translateY(-2px);
+    }
+
+    .flash-card.open {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, .08);
+    }
+
+    .flash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sky);
+    }
+
+    .flash-card.open .flash-top {
+      color: #86efac;
+    }
+
+    .flash-q {
+      font-weight: 600;
+      font-size: .93rem;
+      line-height: 1.45;
+    }
+
+    .flash-a {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, .22);
+      font-size: .87rem;
+      line-height: 1.5;
+      color: #bbf7d0;
+    }
+
+    .flash-card.open .flash-a {
+      display: block;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    /* Bottom CTA Banner */
+    .banner {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, .16), rgba(56, 189, 248, .12));
+      border: 1px solid rgba(34, 197, 94, .36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .banner h3 {
+      margin: 0 0 4px;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .banner p {
+      margin: 0;
+      color: var(--soft);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        border-radius: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="top-left">
+        <a class="btn-pill btn-ghost" href="index.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Home</span>
+        </a>
+        <span class="progress-pill" id="progressPill">0 / 6 Tracks Reviewed</span>
+      </div>
+      <a class="btn-pill btn-cta" href="test.html">
+        <span>Attend the Test</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Comprehensive Prep Guide</span>
+        <h1>Study Materials &amp; Concept Hub</h1>
+        <p class="lead">Everything you need to score high on the Tech Skills Check—structured notes, side-by-side comparison tables, code examples, common exam traps, and interactive warm-up flashcards across all 6 tracks.</p>
+      </div>
+      <div class="stats-row" aria-label="Study summary">
+        <div class="stat-box"><strong>6</strong><span>Tracks</span></div>
+        <div class="stat-box"><strong>18</strong><span>Topic Guides</span></div>
+        <div class="stat-box"><strong>12</strong><span>Flashcards</span></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter study materials">
+      
+
+      <div class="filters" role="tablist" aria-label="Filter study topics">
+        <button class="chip active" data-topic="all">All Tracks (6)</button>
+        <button class="chip" data-topic="core">Core Web &amp; MERN</button>
+        <button class="chip" data-topic="testing">Software Testing</button>
+        <button class="chip" data-topic="ds">Data Science</button>
+        <button class="chip" data-topic="da">Data Analytics</button>
+        <button class="chip" data-topic="django">Python &amp; Django</button>
+        <button class="chip" data-topic="dotnet">ASP.NET Core</button>
+      </div>
+    </section>
+
+    <main class="modules" id="modules">
+      <!-- ============================================================
+           TRACK 1: CORE WEB, JS, REACT, EXPRESS, MONGODB, GIT
+           ============================================================ -->
+      <article class="module" data-cat="core">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 01 · Core</span>
+              <span class="weight-badge">60% of Assessment (6 Questions)</span>
+            </div>
+            <h2>Core Web, JavaScript, React &amp; MERN Stack</h2>
+            <p class="module-desc">Core web fundamentals account for 6 out of the 10 questions in the assessment. Master HTML/CSS layout behavior, JavaScript quirks, React hooks, REST APIs, Express middleware, and MongoDB basics.</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="core">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>HTML &amp; CSS Essentials</h3>
+            <ul>
+              <li><strong>Multiple CSS Matches:</strong> When a CSS selector matches multiple HTML elements (e.g., <code>.btn</code> or <code>p</code>), styles are applied to <em>all</em> matching elements—not just the first.</li>
+              <li><strong>Box Model Spacing:</strong> <code>padding</code> is space <em>inside</em> the border around content; <code>margin</code> is space <em>outside</em> the border; <code>outline</code> draws outside without affecting layout size.</li>
+              <li><strong><code>box-sizing</code> Property:</strong> Controls how element width and height are calculated. With <code>border-box</code>, padding and border stay inside the declared width.</li>
+              <li><strong>Grid vs Flexbox:</strong> <strong>CSS Grid</strong> arranges items in <em>two dimensions</em> (rows + columns simultaneously); Flexbox focuses on one axis at a time.</li>
+              <li><strong>Accessibility &amp; Responsive Design:</strong> The <code>alt</code> attribute provides alternative text for images (screen readers &amp; broken image fallback). Responsive design adapts layouts cleanly across screen sizes.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>JavaScript Core &amp; Quirks</h3>
+            <ul>
+              <li><strong><code>==</code> vs <code>===</code>:</strong> <code>===</code> (strict equality) compares both <strong>value and type</strong>; <code>==</code> allows type coercion (e.g., <code>"5" == 5</code> is <code>true</code>, <code>"5" === 5</code> is <code>false</code>).</li>
+              <li><strong><code>typeof null</code>:</strong> Returns <code>"object"</code> (a famous historical JS quirk).</li>
+              <li><strong>Truthy / Falsy:</strong> <code>Boolean(0)</code>, <code>Boolean("")</code>, <code>Boolean(null)</code>, <code>Boolean(undefined)</code>, and <code>Boolean(NaN)</code> all evaluate to <code>false</code>.</li>
+              <li><strong><code>const</code> Variables:</strong> A <code>const</code> variable cannot be reassigned, though properties inside an object or elements in an array held by <code>const</code> can still be mutated.</li>
+              <li><strong>Array Transformation:</strong> <code>map()</code> creates a new array by transforming every element; <code>filter()</code> keeps matching items; <code>find()</code> returns the first match.</li>
+              <li><strong>Events &amp; JSON:</strong> <code>event.preventDefault()</code> stops the browser's default action (like form reload). <code>JSON.parse()</code> converts a JSON string to a JS object; <code>JSON.stringify()</code> does the reverse.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>React Hooks &amp; Component Lifecycle</h3>
+            <ul>
+              <li><strong><code>useState</code> Hook:</strong> Manages local component state. Updating state tells React to schedule a re-render with the new value.</li>
+              <li><strong>List <code>key</code> Prop:</strong> Helps React uniquely identify which items changed, were added, or were removed between renders.</li>
+              <li><strong><code>useEffect</code> &amp; Dependency Array:</strong> Runs side effects (API calls, timers, subscriptions). The dependency array controls <em>when</em> the effect re-runs: <code>[]</code> = mount only; <code>[id]</code> = whenever <code>id</code> changes; omitted = every render.</li>
+              <li><strong>Controlled Components:</strong> Form elements whose value is managed directly by React state via <code>value</code> and <code>onChange</code>.</li>
+            </ul>
+            <pre><span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(0);
+<span class="fn">useEffect</span>(() =&gt; {
+  document.title = <span class="str">`Clicks: ${count}`</span>;
+}, [count]); <span class="cm">// Re-runs only when count changes</span></pre>
+          </section>
+
+          <section class="topic-box">
+            <h3>HTTP, Express, MongoDB &amp; Git</h3>
+            <ul>
+              <li><strong>Frontend vs Backend:</strong> Frontend handles the user interface in the browser; backend handles business logic, auth, APIs, and database operations on the server.</li>
+              <li><strong>HTTP Status &amp; Verbs:</strong> <code>404</code> = Resource not found (<code>500</code> = Server error, <code>401</code> = Auth required). <code>PATCH</code> partially updates an existing resource (<code>PUT</code> replaces it).</li>
+              <li><strong>Express Middleware:</strong> Functions running during the request-response cycle (e.g., logging, auth). <code>express.json()</code> parses incoming JSON request bodies into <code>req.body</code>.</li>
+              <li><strong>Async / Await:</strong> An <code>async</code> function always returns a Promise; <code>await</code> pauses inside it until a Promise settles.</li>
+              <li><strong>MongoDB &amp; CRUD:</strong> CRUD = <strong>Create, Read, Update, Delete</strong>. <code>find()</code> retrieves multiple matching docs; <code>findOne()</code> returns one; <code>ObjectId</code> uniquely identifies each document.</li>
+              <li><strong>Git Branching:</strong> Lets developers work on separate lines of development (features/fixes) without destabilizing <code>main</code>.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="callout">
+          <strong>Common Exam Trap:</strong> Don't confuse <code>event.preventDefault()</code> (stops browser's default behavior, like submitting a form) with <code>event.stopPropagation()</code> (stops bubbling up to parent elements). Also remember: <code>find()</code> in MongoDB returns a cursor/multiple matches, while <code>find()</code> in JS arrays returns only the first matching item!
+        </div>
+      </article>
+
+      <!-- ============================================================
+           TRACK 2: SOFTWARE TESTING
+           ============================================================ -->
+      <article class="module" data-cat="testing">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 02 · QA</span>
+              <span class="weight-badge">Specialized Track</span>
+            </div>
+            <h2>Software Testing &amp; Quality Assurance</h2>
+            <p class="module-desc">Understand defect classifications, testing levels, boundary value analysis, regression workflows, and how severity differs from priority.</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="testing">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>Testing Levels &amp; Goals</h3>
+            <ul>
+              <li><strong>Unit Testing:</strong> Focuses on individual functions, methods, or modules in isolation (usually automated by developers).</li>
+              <li><strong>Integration Testing:</strong> Checks that combined modules and APIs communicate properly.</li>
+              <li><strong>System Testing:</strong> Tests the complete, integrated application end-to-end against requirements.</li>
+              <li><strong>Acceptance Testing (UAT):</strong> Final validation by stakeholders/clients before release.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Key Testing Types</h3>
+            <ul>
+              <li><strong>Smoke Testing:</strong> Quick build-verification check confirming critical core features work before deeper testing.</li>
+              <li><strong>Regression Testing:</strong> Re-running tests after code changes or bug fixes to make sure existing features still work.</li>
+              <li><strong>Load Testing:</strong> Evaluates how the system behaves under heavy concurrent user traffic.</li>
+              <li><strong>Compatibility Testing:</strong> Verifies behavior across browsers, OSes, and devices (e.g., works in Chrome, fails in Firefox → Compatibility issue).</li>
+              <li><strong>Bug-Fix Workflow:</strong> After a fix (e.g. in a payment module), always <strong>retest the fix AND check related functionality</strong> (regression).</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Boundary Value Analysis (BVA)</h3>
+            <ul>
+              <li><strong>Why BVA?</strong> Defects cluster around input edges where <code>&lt;</code> vs <code>&lt;=</code> mistakes happen.</li>
+              <li><strong>Rule of Thumb:</strong> Test <code>min - 1</code>, <code>min</code>, <code>max</code>, and <code>max + 1</code> (plus valid interior points).</li>
+              <li><strong>Example:</strong> If an age field accepts <strong>18 to 60</strong>, the highest-value boundary inputs are <strong>17, 18, 60, and 61</strong>.</li>
+              <li><strong>Defect Types:</strong> A login page accepting a wrong password is a <strong>Functional defect</strong> (not UI/Cosmetic).</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison</th>
+                <th>Severity (Impact)</th>
+                <th>Priority (Urgency)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Definition</strong></td>
+                <td>How badly the defect affects system functionality or users.</td>
+                <td>How soon the defect should be fixed in the schedule.</td>
+              </tr>
+              <tr>
+                <td><strong>Who Sets It?</strong></td>
+                <td>Usually QA / Tester based on technical &amp; functional impact.</td>
+                <td>Product Owner / Lead based on business &amp; release urgency.</td>
+              </tr>
+              <tr>
+                <td><strong>Classic Example</strong></td>
+                <td>Typo on homepage logo = Low Severity; Payment crash = High Severity.</td>
+                <td>Typo in company name on launch day = High Priority (fix now!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           TRACK 3: DATA SCIENCE & ML
+           ============================================================ -->
+      <article class="module" data-cat="ds">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 03 · ML</span>
+              <span class="weight-badge">Specialized Track</span>
+            </div>
+            <h2>Data Science &amp; Machine Learning</h2>
+            <p class="module-desc">Core ML paradigms, train/test splitting, overfitting vs generalization, statistical center measures, and feature preparation.</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="ds">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>Supervised vs Unsupervised Learning</h3>
+            <ul>
+              <li><strong>Supervised Learning:</strong> Trains on <strong>labelled data</strong> (input features + known target answers).</li>
+              <li><strong>Classification:</strong> Predicts a discrete <em>category or class</em> (spam vs not-spam, cat vs dog, positive vs negative review).</li>
+              <li><strong>Regression:</strong> Predicts a <em>continuous numerical value</em> (e.g., predicting house price, temperature, sales revenue).</li>
+              <li><strong>Unsupervised Learning:</strong> Discovers hidden patterns or clusters in <strong>unlabelled data</strong> (e.g., customer segmentation via K-Means).</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Model Evaluation &amp; Overfitting</h3>
+            <ul>
+              <li><strong>Train / Test Split:</strong> Datasets are split (commonly 80/20) to evaluate how well a model generalizes to <strong>unseen data</strong>.</li>
+              <li><strong>Overfitting:</strong> The model memorizes training data (including noise) too closely—high training accuracy, poor performance on new test data.</li>
+              <li><strong>Underfitting:</strong> The model is too simple to capture underlying patterns and performs poorly even on training data.</li>
+              <li><strong>Feature Selection:</strong> Identifies the most useful input variables, reducing noise, dimensionality, and training cost.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Preprocessing &amp; Statistics</h3>
+            <ul>
+              <li><strong>Data Preprocessing:</strong> Preparing raw data for modelling—handling missing values, encoding categories, scaling features, and cleaning formatting.</li>
+              <li><strong>Outliers:</strong> Observations significantly different from the rest of the dataset that can skew averages and linear models.</li>
+              <li><strong>Central Tendency:</strong> <strong>Mean</strong> = average; <strong>Median</strong> = exact middle value of an ordered dataset (robust to outliers); <strong>Mode</strong> = most frequent value.</li>
+              <li><strong>Correlation ≠ Causation:</strong> Correlation shows a statistical relationship between two variables, not that one causes the other.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           TRACK 4: DATA ANALYTICS & SQL
+           ============================================================ -->
+      <article class="module" data-cat="da">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 04 · Analytics</span>
+              <span class="weight-badge">Specialized Track</span>
+            </div>
+            <h2>Data Analytics, SQL &amp; Business Insights</h2>
+            <p class="module-desc">SQL filtering &amp; grouping clauses, spreadsheet formulas, chart selection, data cleaning, and interpreting business KPIs.</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="da">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>SQL Query Essentials</h3>
+            <ul>
+              <li><strong><code>GROUP BY</code>:</strong> Groups rows sharing matching values so aggregate functions (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>) run per group.</li>
+              <li><strong><code>WHERE</code> vs <code>HAVING</code>:</strong> <code>WHERE</code> filters individual rows <em>before</em> grouping; <strong><code>HAVING</code> filters grouped results</strong> <em>after</em> aggregation.</li>
+              <li><strong><code>DISTINCT</code>:</strong> Removes duplicate rows from query output.</li>
+              <li><strong><code>NULL</code> Values:</strong> Represent <strong>missing or unknown information</strong>—never equal to <code>0</code> or an empty string.</li>
+            </ul>
+            <pre><span class="kw">SELECT DISTINCT</span> department, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> staff
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> active = 1
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt;= 5;</pre>
+          </section>
+
+          <section class="topic-box">
+            <h3>Spreadsheets &amp; Visualization</h3>
+            <ul>
+              <li><strong>Excel Conditionals:</strong> <code>COUNTIF(range, criteria)</code> counts cells matching a condition (vs <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>).</li>
+              <li><strong>Line Charts:</strong> Best choice for showing <strong>trends over time</strong> (e.g., monthly sales across a year).</li>
+              <li><strong>Data Dashboards:</strong> Consolidate key metrics, KPIs, and insights visually for quick decision-making.</li>
+              <li><strong>Duplicate Handling:</strong> Always investigate and deduplicate customer/order records before aggregating totals.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Business Logic &amp; Distributions</h3>
+            <ul>
+              <li><strong>Revenue ↑ but Profit ↓:</strong> Profit = Revenue − Costs. If revenue grows but profit falls, <strong>operating costs grew faster than revenue</strong>.</li>
+              <li><strong>Mean &gt; Median:</strong> A right-skewed distribution—a few very high values (e.g., executive salaries) are pulling the average upward while most people earn near or below the median.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           TRACK 5: PYTHON & DJANGO
+           ============================================================ -->
+      <article class="module" data-cat="django">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 05 · Python</span>
+              <span class="weight-badge">Specialized Track</span>
+            </div>
+            <h2>Python Core &amp; Django Framework</h2>
+            <p class="module-desc">Python data structures, list comprehensions, exception handling, and Django's MVT architecture (Models, Views, URLs, ORM, Migrations).</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="django">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>Python Language Fundamentals</h3>
+            <ul>
+              <li><strong>List Comprehensions:</strong> Compact loop syntax—<code>[x * 2 for x in range(3)]</code> evaluates <code>x = 0, 1, 2</code> and produces <code>[0, 2, 4]</code>.</li>
+              <li><strong><code>return</code> Statement:</strong> Immediately returns a value to the caller and <strong>exits the function</strong>.</li>
+              <li><strong>Dictionaries:</strong> Store fast <strong>key-value pairs</strong> (<code>{"name": "Ada"}</code>).</li>
+              <li><strong>Exception Handling:</strong> <code>try</code> wraps risky code and <code>except</code> catches runtime errors cleanly without crashing the app.</li>
+            </ul>
+            <pre><span class="kw">def</span> <span class="fn">safe_divide</span>(a, b):
+    <span class="kw">try</span>:
+        <span class="kw">return</span> a / b
+    <span class="kw">except</span> ZeroDivisionError:
+        <span class="kw">return</span> <span class="kw">None</span></pre>
+          </section>
+
+          <section class="topic-box">
+            <h3>Django MVT &amp; ORM</h3>
+            <ul>
+              <li><strong><code>urls.py</code>:</strong> Maps incoming URL patterns to the appropriate view functions or classes.</li>
+              <li><strong>View:</strong> The component that receives an HTTP request, runs logic/queries, and returns a response.</li>
+              <li><strong><code>models.py</code> &amp; Django ORM:</strong> Defines database tables as Python classes and lets you query/save rows using Python objects instead of raw SQL.</li>
+              <li><strong>Migrations:</strong> Track and apply changes in <code>models.py</code> to the actual database schema (<code>makemigrations</code> + <code>migrate</code>).</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Syntax</th>
+                <th>Mutable?</th>
+                <th>Ordered &amp; Duplicates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>List</strong></td>
+                <td><code>[1, 2, 2]</code></td>
+                <td>Yes (can add/edit/remove)</td>
+                <td>Ordered · Allows duplicates</td>
+              </tr>
+              <tr>
+                <td><strong>Tuple</strong></td>
+                <td><code>(1, 2, 2)</code></td>
+                <td>No (immutable)</td>
+                <td>Ordered · Allows duplicates</td>
+              </tr>
+              <tr>
+                <td><strong>Set</strong></td>
+                <td><code>{1, 2}</code></td>
+                <td>Yes</td>
+                <td>Unordered · Unique items only</td>
+              </tr>
+              <tr>
+                <td><strong>Dictionary</strong></td>
+                <td><code>{"a": 1}</code></td>
+                <td>Yes</td>
+                <td>Insertion-ordered · Unique keys</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           TRACK 6: ASP.NET CORE & C#
+           ============================================================ -->
+      <article class="module" data-cat="dotnet">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div class="module-tag-row">
+              <span class="track-badge">Track 06 · .NET</span>
+              <span class="weight-badge">Specialized Track</span>
+            </div>
+            <h2>ASP.NET Core, C# &amp; Entity Framework</h2>
+            <p class="module-desc">Dependency injection, HTTP middleware pipelines, MVC controllers, Entity Framework Core DbContext, auth, and async C#.</p>
+          </div>
+          <button class="mark-btn" type="button" data-review="dotnet">✓ Mark Reviewed</button>
+        </div>
+
+        <div class="subgrid">
+          <section class="topic-box">
+            <h3>ASP.NET Core Architecture</h3>
+            <ul>
+              <li><strong>Dependency Injection (DI):</strong> Built-in IoC container supplies required service dependencies to classes (decoupled &amp; testable).</li>
+              <li><strong>Middleware Pipeline:</strong> Software components arranged sequentially in the HTTP request pipeline (routing, auth, CORS, error handling).</li>
+              <li><strong><code>appsettings.json</code>:</strong> Stores application configuration settings such as connection strings, logging levels, and API keys.</li>
+              <li><strong>HTTP <code>GET</code>:</strong> Standard method used to retrieve data from an API without modifying server state.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>MVC &amp; Entity Framework Core</h3>
+            <ul>
+              <li><strong>MVC Roles:</strong> <strong>Controller</strong> handles user input and coordinates operations; <strong>Model</strong> holds data/logic; <strong>View</strong> renders UI.</li>
+              <li><strong><code>IActionResult</code>:</strong> Represents the HTTP result returned from a controller action (<code>Ok()</code>, <code>NotFound()</code>, <code>View()</code>).</li>
+              <li><strong>Entity Framework Core:</strong> Microsoft's cross-platform <strong>Object-Relational Mapper (ORM)</strong> for .NET.</li>
+              <li><strong><code>DbContext</code>:</strong> The central EF Core class that manages database connections, change tracking, and CRUD queries.</li>
+            </ul>
+          </section>
+
+          <section class="topic-box">
+            <h3>Security &amp; Async Programming</h3>
+            <ul>
+              <li><strong>Authentication vs Authorization:</strong> <strong>Authentication</strong> verifies <em>who the user is</em> (login/JWT); <strong>Authorization</strong> checks <em>what permissions they have</em> (roles/policies).</li>
+              <li><strong><code>async</code> &amp; <code>await</code> in C#:</strong> Writes asynchronous non-blocking code so the calling thread is freed while waiting on I/O (DB queries or HTTP calls).</li>
+            </ul>
+            <pre><span class="kw">public async</span> Task&lt;IActionResult&gt; <span class="fn">GetUser</span>(<span class="kw">int</span> id) {
+    <span class="kw">var</span> user = <span class="kw">await</span> _db.Users.<span class="fn">FindAsync</span>(id);
+    <span class="kw">return</span> user <span class="kw">is null</span> ? <span class="fn">NotFound</span>() : <span class="fn">Ok</span>(user);
+}</pre>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <div class="empty-state" id="emptyState">
+      No study topics matched your search. Try clearing the search box or switching back to <strong>All Tracks</strong>.
+    </div>
+
+    <!-- ============================================================
+         INTERACTIVE QUICK SELF-CHECK FLASHCARDS
+         ============================================================ -->
+    <section class="flash-section" aria-label="Interactive practice flashcards">
+      <div class="flash-head">
+        <div>
+          <h2>Quick Warm-Up Flashcards</h2>
+          <p>Click any card to test your recall before jumping into the timed assessment.</p>
+        </div>
+        <button class="chip" id="toggleAllCards" type="button">Reveal All Answers</button>
+      </div>
+
+      <div class="flash-grid" id="flashGrid">
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Core JS</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What does <code>typeof null</code> return in JavaScript, and why?</span>
+          <span class="flash-a">It returns <code>"object"</code> — a long-standing JavaScript quirk preserved for backward compatibility.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>React</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What does an empty dependency array <code>[]</code> in <code>useEffect</code> do?</span>
+          <span class="flash-a">It runs the effect only once after the initial mount (and its cleanup on unmount).</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Express &amp; HTTP</span><span>Tap to reveal</span></span>
+          <span class="flash-q">Why do Express apps add <code>app.use(express.json())</code>?</span>
+          <span class="flash-a">It middleware-parses incoming JSON request bodies so route handlers can read <code>req.body</code>.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>QA Testing</span><span>Tap to reveal</span></span>
+          <span class="flash-q">For an input accepting ages 18–60, which 4 values are best for Boundary Value Analysis?</span>
+          <span class="flash-a"><strong>17, 18, 60, and 61</strong> — testing just outside and right on both lower and upper edges.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>QA Testing</span><span>Tap to reveal</span></span>
+          <span class="flash-q">How do Severity and Priority differ in bug triage?</span>
+          <span class="flash-a"><strong>Severity</strong> measures technical/functional impact; <strong>Priority</strong> indicates business urgency to fix.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Data Science</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What is overfitting, and how do you detect it?</span>
+          <span class="flash-a">When a model learns training noise too closely and performs well on training data but poorly on unseen test data.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Data Analytics</span><span>Tap to reveal</span></span>
+          <span class="flash-q">When should you use <code>HAVING</code> instead of <code>WHERE</code> in SQL?</span>
+          <span class="flash-a">Use <code>WHERE</code> to filter individual rows before grouping, and <code>HAVING</code> to filter aggregated groups created by <code>GROUP BY</code>.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Data Analytics</span><span>Tap to reveal</span></span>
+          <span class="flash-q">If mean salary is much higher than median salary, what does that indicate?</span>
+          <span class="flash-a">Right-skewed data — a small number of very high salaries are pulling the average upward.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Python</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What does <code>[x * 2 for x in range(3)]</code> evaluate to?</span>
+          <span class="flash-a"><code>[0, 2, 4]</code> because <code>range(3)</code> yields <code>0, 1, 2</code>.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Django</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What is the role of migrations in Django?</span>
+          <span class="flash-a">They propagate changes made to your Python models in <code>models.py</code> into your database schema.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>ASP.NET Core</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What is <code>DbContext</code> used for in Entity Framework Core?</span>
+          <span class="flash-a">It acts as the bridge between your C# domain entities and the database, managing queries, tracking, and saves.</span>
+        </button>
+
+        <button class="flash-card" type="button">
+          <span class="flash-top"><span>Security</span><span>Tap to reveal</span></span>
+          <span class="flash-q">What is the difference between Authentication and Authorization?</span>
+          <span class="flash-a">Authentication verifies <strong>who you are</strong>; Authorization determines <strong>what you are allowed to access</strong>.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div>
+        <h3>Feeling confident? Check your questions now!</h3>
+        <p>10 randomized questions · ~2 minutes · Instant level check</p>
+      </div>
+      <a class="btn-pill btn-cta" href="test.html">
+        <span>Attend the Test Now</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll(".filters .chip");
+    const modules = document.querySelectorAll("#modules .module");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const emptyState = document.getElementById("emptyState");
+    const progressPill = document.getElementById("progressPill");
+
+    let activeTopic = "all";
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle("show", q.length > 0);
+      let visibleCount = 0;
+
+      modules.forEach(mod => {
+        const topicMatch = activeTopic === "all" || mod.dataset.cat === activeTopic;
+        const textMatch = !q || mod.textContent.toLowerCase().includes(q);
+        const show = topicMatch && textMatch;
+        mod.style.display = show ? "block" : "none";
+        if (show) visibleCount++;
+      });
+
+      emptyState.classList.toggle("show", visibleCount === 0);
+    }
+
+    chips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        activeTopic = btn.dataset.topic;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+
+    // Persistent track review progress
+    const STORAGE_KEY = "tsc_reviewed_tracks_v1";
+    let reviewed = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) reviewed = new Set(saved);
+    } catch {}
+
+    function renderReviewed() {
+      modules.forEach(mod => {
+        const cat = mod.dataset.cat;
+        const isDone = reviewed.has(cat);
+        mod.classList.toggle("reviewed", isDone);
+        const btn = mod.querySelector(".mark-btn");
+        if (btn) btn.textContent = isDone ? "✓ Reviewed" : "✓ Mark Reviewed";
+      });
+      progressPill.textContent = `${reviewed.size} / ${modules.length} Tracks Reviewed`;
+    }
+
+    document.querySelectorAll(".mark-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.review;
+        if (reviewed.has(key)) reviewed.delete(key);
+        else reviewed.add(key);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...reviewed])); } catch {}
+        renderReviewed();
+      });
+    });
+    renderReviewed();
+
+    // Flashcards
+    const flashCards = document.querySelectorAll(".flash-card");
+    const toggleAllBtn = document.getElementById("toggleAllCards");
+
+    flashCards.forEach(card => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+        const hint = card.querySelector(".flash-top span:last-child");
+        if (hint) hint.textContent = card.classList.contains("open") ? "Tap to hide" : "Tap to reveal";
+      });
+    });
+
+    let allOpen = false;
+    toggleAllBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      flashCards.forEach(card => {
+        card.classList.toggle("open", allOpen);
+        const hint = card.querySelector(".flash-top span:last-child");
+        if (hint) hint.textContent = allOpen ? "Tap to hide" : "Tap to reveal";
+      });
+      toggleAllBtn.textContent = allOpen ? "Hide All Answers" : "Reveal All Answers";
+    });
+
+    // Subtle interactive background dot field matching landing & test pages
+    (function () {
+      const canvas = document.getElementById("bg");
+      const ctx = canvas.getContext("2d");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let w = 0, h = 0, dpr = 1;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", e => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { pointer.active = false; });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const gx = pointer.active ? pointer.x : w * 0.5;
+        const gy = pointer.active ? pointer.y : h * 0.25;
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.55);
+        grad.addColorStop(0, "rgba(56,189,248,0.11)");
+        grad.addColorStop(1, "rgba(7,11,20,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const gap = w < 500 ? 28 : 34;
+        const cols = Math.ceil(w / gap) + 1;
+        const rows = Math.ceil(h / gap) + 1;
+        const ox = (w - (cols - 1) * gap) * 0.5;
+        const oy = (h - (rows - 1) * gap) * 0.5;
+        for (let r = 0; r < rows; r++) {
+          const y = oy + r * gap;
+          for (let c = 0; c < cols; c++) {
+            const x = ox + c * gap;
+            let boost = 0;
+            if (pointer.active) {
+              const dist = Math.hypot(x - pointer.x, y - pointer.y);
+              if (dist < 160) boost = (1 - dist / 160) * 0.72;
+            }
+            if (boost > 0.02) {
+              ctx.fillStyle = `rgba(56,189,248,${(0.16 + boost * 0.55).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, 1.3 + boost * 1.4, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = "rgba(148,163,184,0.10)";
+              ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
+            }
+          }
+        }
+        if (!reduced.matches) requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+
+</html>
